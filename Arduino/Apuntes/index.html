@@ -1,1 +1,815 @@
 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comandos Básicos Arduino Uno R3 - Guía Visual</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2d3748;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #718096;
+            font-size: 1.2em;
+            margin-bottom: 40px;
+        }
+
+        .arduino-board {
+            text-align: center;
+            margin: 30px 0;
+            padding: 20px;
+            background: #2d3748;
+            border-radius: 15px;
+            color: #48BB78;
+            font-family: 'Courier New', monospace;
+            font-size: 1.3em;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .block {
+            margin-bottom: 40px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease;
+            page-break-before: always;
+            page-break-inside: avoid;
+            break-before: page;
+            break-inside: avoid;
+        }
+
+        .block:first-child {
+            page-break-before: avoid;
+            break-before: avoid;
+        }
+
+        .block:hover {
+            transform: translateY(-5px);
+        }
+
+        .block-header {
+            padding: 20px 30px;
+            color: white;
+            font-size: 1.5em;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .block-content {
+            padding: 30px;
+            background: #f7fafc;
+        }
+
+        .command-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-left: 6px solid;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+
+        .command-card:last-child {
+            margin-bottom: 0;
+        }
+
+        .command-title {
+            font-size: 1.4em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .syntax {
+            background: #2d3748;
+            color: #68D391;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1em;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+
+        .description {
+            color: #4a5568;
+            font-size: 1.1em;
+            margin: 10px 0;
+            padding: 10px;
+            background: #edf2f7;
+            border-radius: 5px;
+        }
+
+        .example {
+            background: #E6FFFA;
+            border: 2px solid #38B2AC;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        .example-title {
+            color: #234E52;
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+
+        .example-code {
+            font-family: 'Courier New', monospace;
+            color: #2D3748;
+            font-size: 1.05em;
+            line-height: 1.8;
+        }
+
+        .icon {
+            font-size: 1.3em;
+        }
+
+        /* Colores por bloque - Alto contraste para accesibilidad */
+        .block-pines .block-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .block-pines .command-card {
+            border-left-color: #667eea;
+        }
+
+        .block-digital .block-header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        .block-digital .command-card {
+            border-left-color: #f5576c;
+        }
+
+        .block-tiempo .block-header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        .block-tiempo .command-card {
+            border-left-color: #4facfe;
+        }
+
+        .block-control .block-header {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+        .block-control .command-card {
+            border-left-color: #43e97b;
+        }
+
+        .block-serial .block-header {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+        .block-serial .command-card {
+            border-left-color: #fa709a;
+        }
+
+        .tips {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 40px;
+            border: 3px solid #ed8936;
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+
+        .tips h2 {
+            color: #c05621;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tips ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .tips li {
+            padding: 12px 20px;
+            margin-bottom: 10px;
+            background: white;
+            border-radius: 8px;
+            font-size: 1.1em;
+            color: #2d3748;
+            border-left: 4px solid #ed8936;
+        }
+
+        .tips li:before {
+            content: "💡 ";
+            margin-right: 10px;
+        }
+
+        /* Tabla de resumen */
+        .summary-section {
+            page-break-before: always;
+            page-break-inside: avoid;
+            break-before: page;
+            break-inside: avoid;
+            margin-top: 40px;
+        }
+
+        .summary-table-container {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+
+        .summary-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .summary-table thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .summary-table th {
+            padding: 20px;
+            text-align: left;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+
+        .summary-table td {
+            padding: 15px 20px;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 1.05em;
+        }
+
+        .summary-table tbody tr {
+            transition: background 0.2s;
+        }
+
+        .summary-table tbody tr:hover {
+            background: #f7fafc;
+        }
+
+        .summary-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .summary-table code {
+            background: #2d3748;
+            color: #68D391;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+        }
+
+        .summary-title {
+            text-align: center;
+            color: #2d3748;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .summary-subtitle {
+            text-align: center;
+            color: #718096;
+            font-size: 1.1em;
+            margin-bottom: 30px;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .container {
+                box-shadow: none;
+                padding: 20px;
+                max-width: 100%;
+            }
+
+            .block {
+                page-break-before: always;
+                page-break-inside: avoid;
+                break-before: page;
+                break-inside: avoid;
+                margin-bottom: 0;
+                box-shadow: none;
+                border: 1px solid #e2e8f0;
+            }
+
+            .block:first-child {
+                page-break-before: avoid;
+                break-before: avoid;
+            }
+
+            .command-card {
+                page-break-inside: avoid;
+                break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid #e2e8f0;
+            }
+
+            .tips {
+                page-break-inside: avoid;
+                break-inside: avoid;
+                box-shadow: none;
+            }
+
+            .summary-section {
+                page-break-before: always;
+                page-break-inside: avoid;
+                break-before: page;
+                break-inside: avoid;
+            }
+
+            .summary-table {
+                box-shadow: none;
+                border: 1px solid #e2e8f0;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .block-header {
+                font-size: 1.3em;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .syntax {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .example {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .no-print {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            h1 {
+                font-size: 1.8em;
+            }
+            .block-header {
+                font-size: 1.2em;
+            }
+            .command-title {
+                font-size: 1.2em;
+            }
+        }
+
+        /* Accesibilidad: modo alto contraste */
+        .high-contrast {
+            background: black !important;
+            color: yellow !important;
+        }
+        .high-contrast .container {
+            background: #1a1a1a;
+            color: yellow;
+        }
+        .high-contrast .block-content,
+        .high-contrast .command-card,
+        .high-contrast .example,
+        .high-contrast .description {
+            background: #2d2d2d;
+            color: #ffff00;
+        }
+
+        /* Botón de impresión */
+        .print-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+            z-index: 1000;
+        }
+
+        .print-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+        }
+
+        .print-button:active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <button class="print-button no-print" onclick="window.print()">
+        📄 Imprimir / Guardar PDF
+    </button>
+
+    <div class="container">
+        <h1>🤖 Comandos Básicos Arduino Uno R3</h1>
+        <p class="subtitle">Guía Visual para Estudiantes</p>
+
+        <div class="arduino-board">
+            📟 ARDUINO UNO R3
+        </div>
+
+        <!-- BLOQUE 1: CONFIGURACIÓN DE PINES -->
+        <div class="block block-pines">
+            <div class="block-header">
+                <span class="icon">🔧</span>
+                <span>1. CONFIGURACIÓN DE PINES</span>
+            </div>
+            <div class="block-content">
+                <div class="command-card">
+                    <div class="command-title">
+                        <span class="icon">⚙️</span>
+                        pinMode()
+                    </div>
+                    <div class="syntax">pinMode(numero_pin, MODO);</div>
+                    <div class="description">
+                        <strong>¿Qué hace?</strong> Configura un pin digital como entrada (INPUT) o salida (OUTPUT). Se usa en setup().
+                    </div>
+                    <div class="example">
+                        <div class="example-title">📝 Ejemplo:</div>
+                        <div class="example-code">
+                            pinMode(13, OUTPUT); // Pin 13 como salida<br>
+                            pinMode(2, INPUT);   // Pin 2 como entrada
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BLOQUE 2: LECTURA/ESCRITURA DIGITAL -->
+        <div class="block block-digital">
+            <div class="block-header">
+                <span class="icon">💡</span>
+                <span>2. LECTURA Y ESCRITURA DIGITAL</span>
+            </div>
+            <div class="block-content">
+                <div class="command-card">
+                    <div class="command-title">
+                        <span class="icon">✍️</span>
+                        digitalWrite()
+                    </div>
+                    <div class="syntax">digitalWrite(numero_pin, VALOR);</div>
+                    <div class="description">
+                        <strong>¿Qué hace?</strong> Escribe un valor HIGH (5V) o LOW (0V) en un pin digital configurado como salida.
+                    </div>
+                    <div class="example">
+                        <div class="example-title">📝 Ejemplo:</div>
+                        <div class="example-code">
+                            digitalWrite(13, HIGH); // Enciende LED<br>
+                            digitalWrite(13, LOW);  // Apaga LED
+                        </div>
+                    </div>
+                </div>
+
+                <div class="command-card">
+                    <div class="command-title">
+                        <span class="icon">👁️</span>
+                        digitalRead()
+                    </div>
+                    <div class="syntax">valor = digitalRead(numero_pin);</div>
+                    <div class="description">
+                        <strong>¿Qué hace?</strong> Lee el estado de un pin digital configurado como entrada. Devuelve HIGH o LOW.
+                    </div>
+                    <div class="example">
+                        <div class="example-title">📝 Ejemplo:</div>
+                        <div class="example-code">
+                            int estado = digitalRead(2); // Lee pin 2<br>
+                            if (estado == HIGH) {<br>
+                            &nbsp;&nbsp;// Haz algo<br>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BLOQUE 3: TIEMPO -->
+        <div class="block block-tiempo">
+            <div class="block-header">
+                <span class="icon">⏱️</span>
+                <span>3. CONTROL DE TIEMPO</span>
+            </div>
+            <div class="block-content">
+                <div class="command-card">
+                    <div class="command-title">
+                        <span class="icon">⏸️</span>
+                        delay()
+                    </div>
+                    <div class="syntax">delay(milisegundos);</div>
+                    <div class="description">
+                        <strong>¿Qué hace?</strong> Pausa el programa durante el tiempo especificado en milisegundos (1000ms = 1 segundo).
+                    </div>
+                    <div class="example">
+                        <div class="example-title">📝 Ejemplo:</div>
+                        <div class="example-code">
+                            digitalWrite(13, HIGH);<br>
+                            delay(1000);  // Espera 1 segundo<br>
+                            digitalWrite(13, LOW);<br>
+                            delay(500);   // Espera medio segundo
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BLOQUE 4: ESTRUCTURAS DE CONTROL -->
+        <div class="block block-control">
+            <div class="block-header">
+                <span class="icon">🎛️</span>
+                <span>4. ESTRUCTURAS DE CONTROL</span>
+            </div>
+            <div class="block-content">
+                <div class="command-card">
+                    <div class="command-title">
+                        <span class="icon">❓</span>
+                        if (condicional)
+                    </div>
+                    <div class="syntax">if (condicion) { codigo; }</div>
+                    <div class="description">
+                        <strong>¿Qué hace?</strong> Ejecuta el código solo si la condición es verdadera.
+                    </div>
+                    <div class="example">
+                        <div class="example-title">📝 Ejemplo:</div>
+                        <div class="example-code">
+                            if (boton == HIGH) {<br>
+                            &nbsp;&nbsp;digitalWrite(13, HIGH);<br>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <div class="command-card">
+                    <div class="command-title">
+                        <span class="icon">🔄</span>
+                        while (bucle)
+                    </div>
+                    <div class="syntax">while (condicion) { codigo; }</div>
+                    <div class="description">
+                        <strong>¿Qué hace?</strong> Repite el código mientras la condición sea verdadera.
+                    </div>
+                    <div class="example">
+                        <div class="example-title">📝 Ejemplo:</div>
+                        <div class="example-code">
+                            while (boton == HIGH) {<br>
+                            &nbsp;&nbsp;digitalWrite(13, HIGH);<br>
+                            &nbsp;&nbsp;delay(100);<br>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <div class="command-card">
+                    <div class="command-title">
+                        <span class="icon">🔢</span>
+                        for (bucle con contador)
+                    </div>
+                    <div class="syntax">for (inicio; condicion; incremento) { }</div>
+                    <div class="description">
+                        <strong>¿Qué hace?</strong> Repite el código un número determinado de veces usando un contador.
+                    </div>
+                    <div class="example">
+                        <div class="example-title">📝 Ejemplo:</div>
+                        <div class="example-code">
+                            for (int i = 0; i < 5; i++) {<br>
+                            &nbsp;&nbsp;digitalWrite(13, HIGH);<br>
+                            &nbsp;&nbsp;delay(200);<br>
+                            &nbsp;&nbsp;digitalWrite(13, LOW);<br>
+                            &nbsp;&nbsp;delay(200);<br>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <div class="command-card">
+                    <div class="command-title">
+                        <span class="icon">🔀</span>
+                        switch-case (selección múltiple)
+                    </div>
+                    <div class="syntax">switch(variable) { case valor: ... break; }</div>
+                    <div class="description">
+                        <strong>¿Qué hace?</strong> Ejecuta diferentes códigos según el valor de una variable.
+                    </div>
+                    <div class="example">
+                        <div class="example-title">📝 Ejemplo:</div>
+                        <div class="example-code">
+                            switch(estado) {<br>
+                            &nbsp;&nbsp;case 1:<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;digitalWrite(13, HIGH);<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;break;<br>
+                            &nbsp;&nbsp;case 2:<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;digitalWrite(13, LOW);<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;break;<br>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BLOQUE 5: COMUNICACIÓN SERIAL -->
+        <div class="block block-serial">
+            <div class="block-header">
+                <span class="icon">💬</span>
+                <span>5. COMUNICACIÓN SERIAL</span>
+            </div>
+            <div class="block-content">
+                <div class="command-card">
+                    <div class="command-title">
+                        <span class="icon">🔌</span>
+                        Serial.begin()
+                    </div>
+                    <div class="syntax">Serial.begin(velocidad);</div>
+                    <div class="description">
+                        <strong>¿Qué hace?</strong> Inicia la comunicación serial con el computador. Velocidades comunes: 9600, 115200.
+                    </div>
+                    <div class="example">
+                        <div class="example-title">📝 Ejemplo:</div>
+                        <div class="example-code">
+                            Serial.begin(9600); // Inicia a 9600 baudios
+                        </div>
+                    </div>
+                </div>
+
+                <div class="command-card">
+                    <div class="command-title">
+                        <span class="icon">📤</span>
+                        Serial.print() / Serial.println()
+                    </div>
+                    <div class="syntax">Serial.print("texto");<br>Serial.println("texto");</div>
+                    <div class="description">
+                        <strong>¿Qué hace?</strong> Envía datos al Monitor Serial. println() agrega un salto de línea al final.
+                    </div>
+                    <div class="example">
+                        <div class="example-title">📝 Ejemplo:</div>
+                        <div class="example-code">
+                            Serial.print("Hola ");<br>
+                            Serial.println("Mundo");<br>
+                            Serial.println(123);
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONSEJOS IMPORTANTES -->
+        <div class="tips">
+            <h2>💡 Consejos Importantes</h2>
+            <ul>
+                <li><strong>pinMode()</strong> siempre va en setup(), no en loop()</li>
+                <li><strong>Serial.begin()</strong> también va en setup() al inicio</li>
+                <li><strong>delay()</strong> detiene TODO el programa. Para proyectos avanzados usa millis()</li>
+                <li>Los pines digitales son del 0 al 13 en Arduino Uno</li>
+                <li>INPUT = leer sensores | OUTPUT = controlar LEDs, motores</li>
+                <li>HIGH = 5V (encendido) | LOW = 0V (apagado)</li>
+                <li>Abre el Monitor Serial en Arduino IDE para ver los mensajes</li>
+            </ul>
+        </div>
+
+        <!-- TABLA DE RESUMEN -->
+        <div class="summary-section">
+            <h2 class="summary-title">📋 Tabla Resumen de Comandos</h2>
+            <p class="summary-subtitle">Referencia rápida de todos los comandos básicos</p>
+            
+            <div class="summary-table-container">
+                <table class="summary-table">
+                    <thead>
+                        <tr>
+                            <th>Comando</th>
+                            <th>Sintaxis</th>
+                            <th>Descripción</th>
+                            <th>Ejemplo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>pinMode()</code></td>
+                            <td><code>pinMode(pin, MODO);</code></td>
+                            <td>Configura un pin como entrada o salida</td>
+                            <td><code>pinMode(13, OUTPUT);</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>digitalWrite()</code></td>
+                            <td><code>digitalWrite(pin, VALOR);</code></td>
+                            <td>Escribe HIGH o LOW en un pin digital</td>
+                            <td><code>digitalWrite(13, HIGH);</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>digitalRead()</code></td>
+                            <td><code>digitalRead(pin);</code></td>
+                            <td>Lee el estado de un pin digital (HIGH/LOW)</td>
+                            <td><code>int val = digitalRead(2);</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>delay()</code></td>
+                            <td><code>delay(ms);</code></td>
+                            <td>Pausa el programa en milisegundos</td>
+                            <td><code>delay(1000);</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>if</code></td>
+                            <td><code>if (condición) { ... }</code></td>
+                            <td>Ejecuta código si la condición es verdadera</td>
+                            <td><code>if (val == HIGH) { ... }</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>while</code></td>
+                            <td><code>while (condición) { ... }</code></td>
+                            <td>Repite mientras la condición se cumpla</td>
+                            <td><code>while (val == LOW) { ... }</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>for</code></td>
+                            <td><code>for (inicio; condición; incremento) { ... }</code></td>
+                            <td>Bucle con contador definido</td>
+                            <td><code>for (int i=0; i<5; i++) { ... }</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>switch-case</code></td>
+                            <td><code>switch(var) { case x: ... break; }</code></td>
+                            <td>Selección múltiple de casos</td>
+                            <td><code>switch(btn) { case 1: ... break; }</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>Serial.begin()</code></td>
+                            <td><code>Serial.begin(velocidad);</code></td>
+                            <td>Inicia comunicación serial</td>
+                            <td><code>Serial.begin(9600);</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>Serial.print/println()</code></td>
+                            <td><code>Serial.println("dato");</code></td>
+                            <td>Envía datos al monitor serial</td>
+                            <td><code>Serial.println("Hola");</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Accesibilidad: Botón para modo alto contraste
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.key === 'h') {
+                e.preventDefault();
+                document.body.classList.toggle('high-contrast');
+            }
+        });
+    </script>
+</body>
+</html>
